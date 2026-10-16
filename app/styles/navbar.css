@@ -41,10 +41,19 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 40px;
+    padding: 58px 72px;
     background: transparent;
     z-index: 1000;
-    transition: color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    transition:
+        color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+        padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.navbar .nav-left,
+.navbar .nav-center,
+.navbar .nav-right {
+    pointer-events: auto;
 }
 
 .navbar.on-dark {
@@ -53,11 +62,12 @@
 
 .navbar.on-light {
     color: var(--color-dark);
+    padding: 24px 56px;
 }
 
 .logo-truus {
     display: block;
-    width: 150px;
+    width: 180px;
     height: auto;
 }
 

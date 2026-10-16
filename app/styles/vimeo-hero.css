@@ -1,77 +1,117 @@
-/* ─── Vimeo Hero ────────────────────────────────────────────────────────────── */
+/* ─── Vimeo Hero & Interactive Shape-Wave Border ────────────────────────────── */
 
-/* The outer wrapper */
-.vimeo-hero {
+.hero-frame-wrapper {
     position: relative;
-    width: calc(100% - 24px);
-    height: calc(100vh - 24px);
-    margin: 12px auto;
+    width: 100%;
+    height: 100vh;
+    padding: 44px;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    background-color: #2E0854;
-    border-radius: 24px;
-    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 2 0, pointer;
 }
 
-/* ── Rich Studio Mesh Gradient Atmosphere ── */
-.vimeo-hero__mesh-bg {
+.hero-border-wave-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    background: 
-        radial-gradient(circle at 78% 18%, rgba(247, 215, 104, 0.95) 0%, rgba(242, 164, 126, 0.65) 28%, transparent 58%),
-        radial-gradient(circle at 62% 46%, rgba(229, 116, 188, 0.9) 0%, rgba(180, 151, 231, 0.45) 35%, transparent 68%),
-        radial-gradient(circle at 18% 75%, rgba(94, 45, 156, 0.95) 0%, rgba(138, 92, 245, 0.5) 40%, transparent 72%),
-        linear-gradient(135deg, #2A094E 0%, #5E2D9C 32%, #B865B3 65%, #F4D068 100%);
+    display: block;
     z-index: 1;
-}
-
-/* ── Iframe fills the container in "cover" mode ── */
-.vimeo-hero__iframe {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100vw;
-    height: 56.25vw;
-    /* 16:9 */
-    min-height: 100vh;
-    min-width: 177.78vh;
-    /* 16:9 inverted */
-    border: none;
     pointer-events: none;
-    z-index: 2;
-    opacity: 0.85;
 }
 
-/* ── Thumbnail placeholder ── */
-.vimeo-hero__placeholder {
+/* The inner rounded video & gradient card */
+.vimeo-hero {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: #18082B;
+    border-radius: 28px;
+    z-index: 2;
+    cursor: url("/assets/Cursor SVG/cursor-pointer.svg") 2 0, pointer;
+    box-shadow: 0 12px 40px rgba(24, 8, 43, 0.12);
+}
+
+/* ── Studio Video Layer (low opacity underneath the gradient) ── */
+.vimeo-hero__iframe {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border: none;
+    pointer-events: none;
     z-index: 1;
-    opacity: 1;
-    transition: opacity 0.6s ease;
+    opacity: 0.65;
+    filter: contrast(1.06) saturate(0.85) blur(1px);
 }
 
-.vimeo-hero__placeholder--hidden {
-    opacity: 0;
+/* ── Custom Untitled Blend Gradient Overlay (on top of video) ── */
+/* Untitled blend:
+ * CLEAR VERMILION #F7D348
+ * SOFT CRIMSON #F0A56E
+ * SOFT CRIMSON #F0AFBE
+ * BELLFLOWER PURPLE #CF55DC
+ * BELLFLOWER PURPLE #7B3FC4
+ * SHADOW FUJI #62287F
+ */
+.vimeo-hero__mesh-bg.gradient-untitled {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 2;
+    opacity: 0.82;
     pointer-events: none;
 }
 
-/* ── Bottom gradient fade so text pops ── */
+.vimeo-hero__mesh-bg.gradient-untitled::before {
+    content: '';
+    position: absolute;
+    inset: -76px;
+    background: linear-gradient(181deg, #F7D348 0.05%, #F7D348 1.56%, #F7D348 3.13%, #F7D348 4.69%, #F7D348 6.25%, #F7D249 7.81%, #F7D04C 9.38%, #F6CC50 10.94%, #F6C854 12.50%, #F5C359 14.06%, #F4BD5E 15.63%, #F3B862 17.19%, #F2B266 18.75%, #F2AD69 20.31%, #F1AA6D 21.88%, #F0A772 23.44%, #F0A77B 25.00%, #F0A887 26.56%, #F0AA94 28.13%, #F0ACA2 29.69%, #F0ADAE 31.25%, #EFADB8 32.81%, #EEABBE 34.38%, #ECA6C2 35.94%, #EAA0C5 37.50%, #E799C8 39.06%, #E491CB 40.63%, #E088CF 42.19%, #DD7FD2 43.75%, #D976D4 45.31%, #D66DD7 46.88%, #D464D9 48.44%, #D15DDA 50.00%, #CE58DB 51.56%, #CB55DB 53.13%, #C653DA 54.69%, #C152D8 56.25%, #BB51D7 57.81%, #B550D5 59.38%, #AF4ED3 60.94%, #A84CD1 62.50%, #A14ACF 64.06%, #9A49CD 65.63%, #9347CB 67.19%, #8D45CA 68.75%, #8843C8 70.31%, #8342C6 71.88%, #7F40C5 73.44%, #7C3FC2 75.00%, #793DBE 76.56%, #773BB9 78.13%, #7539B2 79.69%, #7237AB 81.25%, #6F34A3 82.81%, #6C329B 84.38%, #6A2F94 85.94%, #672D8D 87.50%, #652B87 89.06%, #642983 90.63%, #632880 92.19%, #62287F 93.75%, #62287F 95.31%, #62287F 96.88%, #62287F 98.44%, #62287F 99.95%);
+    filter: blur(38px);
+}
+
+.vimeo-hero__mesh-bg.gradient-untitled::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/assets/hero-gradient.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.72;
+    mix-blend-mode: hard-light;
+}
+
+/* ── Top & bottom subtle gradient fade so white navbar & headline pop ── */
 .vimeo-hero__fade {
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom,
-            transparent 25%,
-            rgba(20, 10, 35, 0.25) 55%,
-            rgba(20, 10, 35, 0.85) 100%);
+            rgba(36, 12, 60, 0.34) 0%,
+            rgba(36, 12, 60, 0.08) 18%,
+            transparent 40%,
+            rgba(20, 8, 38, 0.22) 70%,
+            rgba(20, 8, 38, 0.62) 100%);
     z-index: 3;
     pointer-events: none;
 }
+
+@media (max-width: 768px) {
+    .hero-frame-wrapper {
+        padding: 20px;
+    }
+    .vimeo-hero {
+        border-radius: 20px;
+    }
+}
+
 
 /* ─────────────────────────────────────────────────
    ① Headline — bottom-left, matching the screenshot

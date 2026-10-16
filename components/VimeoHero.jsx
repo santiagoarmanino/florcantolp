@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
+import HeroBorderWave from './HeroBorderWave';
 
 export default function VimeoHero() {
     const iframeRef = useRef(null);
@@ -160,33 +161,34 @@ export default function VimeoHero() {
                 </div>
             </div>
 
-            {/* ── Main hero container ── */}
-            <div
-                className={`vimeo-hero ${isPlaying ? 'is-playing' : 'is-paused'} ${isMuted ? 'is-muted' : 'is-unmuted'}`}
-                ref={playerRef}
-                onClick={toggleMute}
-            >
-                {/* 
-                  Video Placeholder: 
-                  Currently left blank to display a solid black background while you work on text, SVGs, and the navbar.
-                  Once you have your personal video file in the `public/` folder, uncomment and update the src below!
-                */}
-                <video
-                    ref={iframeRef}
-                    // src="/your-personal-video.mp4"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="vimeo-hero__iframe"
-                    style={{ objectFit: 'cover', backgroundColor: '#111' }}
-                />
+            {/* ── Outer frame wrapper with wider white border & shape-wave dots ── */}
+            <div className="hero-frame-wrapper">
+                <HeroBorderWave />
 
-                {/* Ambient Mesh Gradient Background */}
-                <div className="vimeo-hero__mesh-bg" aria-hidden="true" />
+                {/* ── Main hero container ── */}
+                <div
+                    className={`vimeo-hero ${isPlaying ? 'is-playing' : 'is-paused'} ${isMuted ? 'is-muted' : 'is-unmuted'}`}
+                    ref={playerRef}
+                    onClick={toggleMute}
+                >
+                    {/* Studio Video Layer (low opacity underneath custom gradient) */}
+                    <video
+                        ref={iframeRef}
+                        src="/assets/vid.mp4"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        onLoadedData={() => setIsLoaded(true)}
+                        className="vimeo-hero__iframe"
+                    />
 
-                {/* Gradient fade */}
-                <div className="vimeo-hero__fade" />
+                    {/* Custom Untitled Blend Gradient Overlay (disguises video compression & ensures readability) */}
+                    <div className="vimeo-hero__mesh-bg gradient-untitled" aria-hidden="true" />
+
+                    {/* Subtle bottom vignette fade for text contrast */}
+                    <div className="vimeo-hero__fade" />
+
 
                 {/* ① Headline — bottom left, word-by-word layout */}
                 <div className="home-header__title">
@@ -283,6 +285,7 @@ export default function VimeoHero() {
                 </div>
 
                 {/* Loading spinner removed because native HTML video loads silently in background */}
+                </div>
             </div>
         </>
     );
