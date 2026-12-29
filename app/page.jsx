@@ -2,7 +2,7 @@
 
 import SvgSymbols from '@/components/SvgSymbols';
 import Navbar from '@/components/Navbar';
-import VimeoHero from '@/components/VimeoHero';
+import VideoHero from '@/components/VideoHero';
 import ServiceCards from '@/components/ServiceCards';
 import MotionCards from '@/components/MotionCards';
 import Showreel from '@/components/Showreel';
@@ -23,11 +23,11 @@ export default function Home() {
             <CursorBubble />
             <header className="main-header">
                 <Navbar />
-                <VimeoHero />
+                <VideoHero />
             </header>
             <HorizontalWords />
             <main>
-                <div className="content-section service-cards-wrapper">
+                <div className="content-section service-cards-wrapper" id="clases">
                     <ServiceCards />
                 </div>
                 <CalendarSection />

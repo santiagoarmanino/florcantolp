@@ -126,7 +126,7 @@ export default function HeroBorderWave() {
         let innerBox = null;
 
         function measureInnerBox(canvasRect) {
-            const heroEl = document.querySelector('.vimeo-hero');
+            const heroEl = document.querySelector('.video-hero');
             if (!heroEl) return null;
             const r = heroEl.getBoundingClientRect();
             return {
@@ -150,7 +150,7 @@ export default function HeroBorderWave() {
                     const x = offsetX + col * GAP;
                     const y = offsetY + row * GAP;
 
-                    // Keep only dots located in the white border around .vimeo-hero
+                    // Keep only dots located in the white border around .video-hero
                     if (
                         box &&
                         x > box.left - pad &&

@@ -39,9 +39,6 @@ export default function Navbar() {
             const showreelSection = document.querySelector('#showreel-section');
             const showreelTop = showreelSection ? showreelSection.getBoundingClientRect().top + window.scrollY : Infinity;
 
-            const serviceCardsSection = document.querySelector('.service-cards-wrapper');
-            const serviceCardsTop = serviceCardsSection ? serviceCardsSection.getBoundingClientRect().top + window.scrollY : Infinity;
-
             const doubleMarquee = document.querySelector('.Double-marquee');
             const doubleMarqueeTop = doubleMarquee ? doubleMarquee.getBoundingClientRect().top + window.scrollY : Infinity;
             const footerTop = footerEl.getBoundingClientRect().top + window.scrollY;
@@ -49,8 +46,6 @@ export default function Navbar() {
             if (scrollPos >= footerTop) {
                 navbar.classList.add('on-dark'); navbar.classList.remove('on-light');
             } else if (scrollPos >= doubleMarqueeTop) {
-                navbar.classList.add('on-light'); navbar.classList.remove('on-dark');
-            } else if (scrollPos >= serviceCardsTop) {
                 navbar.classList.add('on-light'); navbar.classList.remove('on-dark');
             } else if (scrollPos >= showreelTop) {
                 navbar.classList.add('on-dark'); navbar.classList.remove('on-light');
@@ -66,8 +61,8 @@ export default function Navbar() {
 
         // Wiggle on logo and whatsapp
         const cleanups = [];
-        const logoTruus = document.querySelector('.logo-truus');
-        if (logoTruus) cleanups.push(initWiggle(logoTruus, WIGGLE_CONFIG.logoTruus));
+        const logoStudio = document.querySelector('.logo-studio');
+        if (logoStudio) cleanups.push(initWiggle(logoStudio, WIGGLE_CONFIG.logoStudio));
 
         const overlay = document.querySelector('.nav-overlay');
         if (overlay) {
@@ -232,26 +227,21 @@ export default function Navbar() {
             });
         }
 
-        // ─── Work Item: badge wiggle + image tilt on hover ───
+        // ─── Work Item: badge wiggle on hover ───
         const workItems = document.querySelectorAll('.nav-work-item');
         workItems.forEach(item => {
             const badge = item.querySelector('.nav-work-badge');
-            const img = item.querySelector('.nav-work-item__img');
             let wiggleTween;
 
             const onItemEnter = () => {
-                // Wiggle badge intensity 2
                 if (badge) {
                     gsap.set(badge, { transformOrigin: 'center center' });
                     wiggleTween = gsap.to(badge, { rotation: 5, duration: 0.15, repeat: -1, yoyo: true, ease: 'steps(1)' });
                 }
-                // Tilt image slightly right
-                if (img) gsap.to(img, { rotation: 16, scale: 1.15, duration: 0.25, ease: 'power2.out' });
             };
             const onItemLeave = () => {
                 if (wiggleTween) { wiggleTween.kill(); }
                 if (badge) gsap.to(badge, { rotation: 0, duration: 0.3, ease: 'power2.out' });
-                if (img) gsap.to(img, { rotation: 0, scale: 1, duration: 0.3, ease: 'power2.out' });
             };
             item.addEventListener('mouseenter', onItemEnter);
             item.addEventListener('mouseleave', onItemLeave);
@@ -314,7 +304,7 @@ export default function Navbar() {
                                         <h4 className="nav-work-title">canto, piano, guitarra & talleres</h4>
                                     </div>
                                 </a>
-                                <a href="#calendario" className="nav-work-item">
+                                <a href="#horarios" className="nav-work-item">
                                     <div className="nav-work-item__img-wrap" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F4D068', fontSize: '2rem' }}>
                                         📅
                                     </div>
@@ -360,7 +350,7 @@ export default function Navbar() {
                 </div>
 
                 <div className="nav-center" style={{ cursor: "url('/assets/Cursor SVG/cursor-pointer.svg') 12 12, pointer" }}>
-                    <svg className="logo-truus logo-flor-studio" width="185" height="61" viewBox="0 0 654.07306 215.73259" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <svg className="logo-studio" width="185" height="61" viewBox="0 0 654.07306 215.73259" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                         <g transform="translate(-213,-432.18139)">
                             <path
                                 fill="currentColor"
@@ -390,7 +380,7 @@ export default function Navbar() {
                         {/* Pop-out Box for Right Side */}
                         <div className="nav-popout nav-wa-box">
                             <div className="nav-popout-inner">
-                                <img src="/assets/wa_qr_code.png" className="nav-wa-qr" alt="WhatsApp QR Code" />
+                                <img src="/assets/wa_qr_code.png" className="nav-wa-qr" alt="Código QR de WhatsApp" />
                                 <h4 className="nav-wa-title">escribinos por whatsapp</h4>
                                 <p className="nav-wa-desc">Escaneá el código o escribinos al <strong>221 571-4403</strong> para consultar cupos y empezar a cantar.</p>
                                 <a href="https://wa.me/5492215714403?text=Hola%20Flor!%20Quiero%20consultar%20por%20las%20clases%20en%20el%20estudio" target="_blank" rel="noopener noreferrer" className="nav-wa-link">

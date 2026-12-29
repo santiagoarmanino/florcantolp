@@ -15,18 +15,18 @@ function shuffleArray(array) {
     return shuffled;
 }
 
-function shuffleNoAdjacentSrc(array) {
+function shuffleNoAdjacentName(array) {
     const arr = shuffleArray([...array]);
     for (let i = 1; i < arr.length; i++) {
-        if (arr[i].src === arr[i - 1].src) {
+        if (arr[i].name === arr[i - 1].name) {
             for (let j = i + 1; j < arr.length; j++) {
-                if (arr[j].src !== arr[i - 1].src) { [arr[i], arr[j]] = [arr[j], arr[i]]; break; }
+                if (arr[j].name !== arr[i - 1].name) { [arr[i], arr[j]] = [arr[j], arr[i]]; break; }
             }
         }
     }
-    if (arr[arr.length - 1].src === arr[0].src) {
+    if (arr[arr.length - 1].name === arr[0].name) {
         for (let j = 1; j < arr.length - 1; j++) {
-            if (arr[j].src !== arr[0].src && arr[j].src !== arr[arr.length - 2].src) {
+            if (arr[j].name !== arr[0].name && arr[j].name !== arr[arr.length - 2].name) {
                 [arr[arr.length - 1], arr[j]] = [arr[j], arr[arr.length - 1]]; break;
             }
         }
@@ -49,7 +49,7 @@ function assignColorsNoAdjacent(count, colorPool) {
 function buildMarqueeItems(isMobile) {
     const tracks = [[], []];
     for (let t = 0; t < 2; t++) {
-        const shuffledBrands = shuffleNoAdjacentSrc(brands);
+        const shuffledBrands = shuffleNoAdjacentName(brands);
         const assignedColors = assignColorsNoAdjacent(shuffledBrands.length, colors);
         const items = shuffledBrands.map((brand, i) => ({ brand, color: assignedColors[i] }));
         tracks[t] = isMobile ? items : [...items, ...items]; // duplicate for seamless loop

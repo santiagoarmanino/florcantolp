@@ -50,7 +50,7 @@
         padding: 14px 16px;
     }
 
-    .logo-truus {
+    .logo-studio {
         width: 100px;
     }
 
@@ -66,17 +66,6 @@
 
     .nav-bar__whatsapp-svg {
         width: 26px;
-    }
-
-    /* ── Header Hero ────────────────── */
-    .header-content {
-        height: 100svh;
-        padding: 0 24px;
-        text-align: center;
-    }
-
-    .header-content h1 {
-        font-size: 2rem;
     }
 
     /* ── Content / Hero Title ───────── */

@@ -39,7 +39,7 @@
     top: -30px;
 }
 
-/* SVG sticker placeholder (top-right of subtitle) */
+/* SVG sticker (top-right of subtitle) */
 .motion-card__sticker {
     position: absolute;
     display: inline-block;
@@ -52,10 +52,9 @@
     width: 150px;
     height: 80px;
     rotate: calc(-10deg);
-    /* placeholder outline – remove once real SVG is inserted */
 }
 
-/* SVG underline under "from TV to TikTok." */
+/* SVG underline under subtitle */
 .motion-card__underline-svg {
     display: block;
     max-width: 720px;

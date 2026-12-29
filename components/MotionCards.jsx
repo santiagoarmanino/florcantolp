@@ -9,7 +9,6 @@ gsap.registerPlugin(InertiaPlugin, ScrollTrigger);
 
 export default function MotionCards() {
     const sectionRef = useRef(null);
-    const containerRef = useRef(null);
 
     useEffect(() => {
         const ctx = gsap.context(() => {
@@ -125,7 +124,7 @@ export default function MotionCards() {
         <section
             ref={sectionRef}
             className="motion-card-section" id="motion-card-section">
-            {/* ─── Part 1: Bold Heading Text with SVG Sticker Placeholders ─── */}
+            {/* ─── Part 1: Bold Heading Text with SVG Sticker ─── */}
             <div className="motion-card__heading">
                 <h2 className="motion-card__title">
                     open mics &
@@ -134,7 +133,6 @@ export default function MotionCards() {
                 </h2>
                 <p className="motion-card__subtitle">
                     11 ediciones compartiendo escenario ✦
-                    {/* SVG sticker placeholder — top-right area */}
                     <span className="motion-card__sticker motion-card__sticker--top">
                         <img
                             src="/assets/Footer-Sticker SVG/footer-sticker-hands.svg"
@@ -160,7 +158,7 @@ export default function MotionCards() {
                 </div>
 
                 {/* 4 Photo Cards with Real Studio Event Photos */}
-                <div ref={containerRef} className="motion-card__cards">
+                <div className="motion-card__cards">
                     <div className="motion-card__card motion-card__card--1">
                         <div className="motion-card__card-image">
                             <img
@@ -215,7 +213,7 @@ export default function MotionCards() {
                 </div>
 
                 {/* Floating labels — positioned freely over the cards area */}
-                <div ref={containerRef} className="motion-card__floating-labels">
+                <div className="motion-card__floating-labels">
                     <div className="motion-card__floating-label motion-card__floating-label--pink">
                         <p className="motion-card__floating-text">11 ediciones realizadas 🎙️</p>
                     </div>

@@ -17,13 +17,16 @@ export default function SmoothScroll() {
         });
 
         lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        const onTick = (time) => { lenis.raf(time * 1000); };
+        gsap.ticker.add(onTick);
         gsap.ticker.lagSmoothing(0);
 
         // Dynamic Tab Title Change
         const originalTitle = document.title;
         const handleVisibility = () => {
-            document.title = document.hidden ? "Hey, over here!👋 - Truus" : originalTitle;
+            document.title = document.hidden
+                ? "¡Te esperamos para cantar! 🎤 — Flor Rodríguez"
+                : originalTitle;
         };
         document.addEventListener('visibilitychange', handleVisibility);
 
@@ -31,6 +34,7 @@ export default function SmoothScroll() {
         window.__lenis = lenis;
 
         return () => {
+            gsap.ticker.remove(onTick);
             lenis.destroy();
             document.removeEventListener('visibilitychange', handleVisibility);
             delete window.__lenis;

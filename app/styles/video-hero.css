@@ -1,4 +1,4 @@
-/* ─── Vimeo Hero & Interactive Shape-Wave Border ────────────────────────────── */
+/* ─── Video Hero & Interactive Shape-Wave Border ────────────────────────────── */
 
 .hero-frame-wrapper {
     position: relative;
@@ -23,7 +23,7 @@
 }
 
 /* The inner rounded video & gradient card */
-.vimeo-hero {
+.video-hero {
     position: relative;
     width: 100%;
     height: 100%;
@@ -37,7 +37,7 @@
 }
 
 /* ── Studio Video Layer (low opacity underneath the gradient) ── */
-.vimeo-hero__iframe {
+.video-hero__video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -59,7 +59,7 @@
  * BELLFLOWER PURPLE #7B3FC4
  * SHADOW FUJI #62287F
  */
-.vimeo-hero__mesh-bg.gradient-untitled {
+.video-hero__mesh-bg.gradient-untitled {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -70,7 +70,7 @@
     pointer-events: none;
 }
 
-.vimeo-hero__mesh-bg.gradient-untitled::before {
+.video-hero__mesh-bg.gradient-untitled::before {
     content: '';
     position: absolute;
     inset: -76px;
@@ -78,7 +78,7 @@
     filter: blur(38px);
 }
 
-.vimeo-hero__mesh-bg.gradient-untitled::after {
+.video-hero__mesh-bg.gradient-untitled::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -90,7 +90,7 @@
 }
 
 /* ── Top & bottom subtle gradient fade so white navbar & headline pop ── */
-.vimeo-hero__fade {
+.video-hero__fade {
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom,
@@ -107,7 +107,7 @@
     .hero-frame-wrapper {
         padding: 20px;
     }
-    .vimeo-hero {
+    .video-hero {
         border-radius: 20px;
     }
 }
@@ -150,7 +150,7 @@
 }
 
 
-.vimeo-hero__title {
+.video-hero__title {
     font-family: 'Epilogue', sans-serif;
     font-weight: 900;
     font-size: clamp(2.5rem, 6.5vw, 6.5rem);
@@ -167,22 +167,22 @@
     cursor: url("/assets/Cursor SVG/cursor-text.svg") 2 0, text;
 }
 
-.vimeo-hero__title * {
+.video-hero__title * {
     cursor: url("/assets/Cursor SVG/cursor-text.svg") 2 0, text;
 }
 
 /* Each word span */
-.vimeo-hero__word {
+.video-hero__word {
     display: inline-block;
     position: static;
 }
 
-.vimeo-hero__word.is--relative {
+.video-hero__word.is--relative {
     position: relative;
 }
 
-/* Italic "advertising" */
-.vimeo-hero__title em {
+/* Italic "hacer música" */
+.video-hero__title em {
     font-family: 'Times New Roman', Georgia, serif;
     font-style: italic;
     font-weight: 400;
@@ -232,7 +232,7 @@
     height: 100%;
 }
 
-/* ─── Oval underline under "mainstream" ────────── */
+/* ─── Oval underline around "hacer música" ────────── */
 .home-header__title-line-svg {
     position: absolute;
     top: 50%;
@@ -245,22 +245,10 @@
     pointer-events: none;
 }
 
-.home-header__title-line-path {
-    stroke-dasharray: 1400;
-    stroke-dashoffset: 1400;
-    animation: draw-oval-underline 1.4s cubic-bezier(0.4, 0, 0.2, 1) forwards 0.3s;
-}
-
-@keyframes draw-oval-underline {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
 /* ─────────────────────────────────────────────────
    ① Controls — bottom-LEFT (pause/play + resize)
 ───────────────────────────────────────────────── */
-.vimeo-hero__controls {
+.video-hero__controls {
     position: absolute;
     bottom: 28px;
     left: 44px;
@@ -270,7 +258,7 @@
     gap: 6px;
 }
 
-.vimeo-hero__btn {
+.video-hero__btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -289,13 +277,13 @@
         transform 0.2s ease;
 }
 
-.vimeo-hero__btn:hover {
+.video-hero__btn:hover {
     background: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.7);
     transform: scale(1.08);
 }
 
-.vimeo-hero__btn svg {
+.video-hero__btn svg {
     width: 16px;
     height: 16px;
 }
@@ -304,7 +292,7 @@
    ④ Hover mute cursor bubble — appears on video hover
    (same elastic spring as .cursor-bubble)
 ───────────────────────────────────────────────── */
-.vimeo-mute-bubble {
+.video-mute-bubble {
     position: fixed;
     top: 0;
     left: 0;
@@ -316,7 +304,7 @@
 }
 
 /* The blob shape behind the mute icons */
-.vimeo-mute-bubble__blob {
+.video-mute-bubble__blob {
     position: relative;
     width: 150px;
     height: 150px;
@@ -325,14 +313,14 @@
     justify-content: center;
 }
 
-.vimeo-mute-bubble__blob-svg {
+.video-mute-bubble__blob-svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
 
-.vimeo-mute-bubble__icon {
+.video-mute-bubble__icon {
     position: relative;
     z-index: 1;
     width: 56px;
@@ -343,39 +331,16 @@
     justify-content: center;
 }
 
-.vimeo-mute-bubble__icon svg {
+.video-mute-bubble__icon svg {
     width: 100%;
     height: 100%;
 }
 
 /* show/hide based on mute state */
-.vimeo-mute-bubble.is--muted .vimeo-mute-bubble__unmute {
+.video-mute-bubble.is--muted .video-mute-bubble__unmute {
     display: none;
 }
 
-.vimeo-mute-bubble.is--unmuted .vimeo-mute-bubble__mute {
-    display: none;
-}
-
-/* ── Loading spinner ── */
-.vimeo-hero__loading {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 5;
-}
-
-.vimeo-hero__spinner {
-    width: 48px;
-    height: 48px;
-    opacity: 0.7;
-}
-
-/* ─── Remove old blob inside headline (no longer needed) ─── */
-.home-header__touch-play,
-.home-header__blob-svg,
-.home-header__mute-icons {
+.video-mute-bubble.is--unmuted .video-mute-bubble__mute {
     display: none;
 }

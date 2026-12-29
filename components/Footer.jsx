@@ -138,7 +138,7 @@ export default function Footer() {
 
         // ─── Wiggle on footer interactive elements ───
         const wiggleTargets = [
-            { selector: '.footer-column:first-child h3', key: 'jobHeading' },
+            { selector: '.footer-column:first-child h3', key: 'enrollmentHeading' },
             { selector: '.footer-map-link span', key: 'googleMap' },
             { selector: '.footer-email', key: 'email' },
             { selector: '.footer-whatsapp', key: 'whatsapp' },
@@ -189,7 +189,7 @@ export default function Footer() {
                                 href={href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="single-social w-inline-block"
+                                className="single-social"
                                 aria-label={label}
                                 dangerouslySetInnerHTML={{ __html: svg }}
                             />

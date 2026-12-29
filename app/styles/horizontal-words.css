@@ -97,15 +97,6 @@
     /* Put sticker over text */
 }
 
-.horizontal-words__placeholder-left-svg {
-    opacity: .05;
-    width: 90em;
-    position: absolute;
-    top: 50%;
-    right: 101.5%;
-    transform: translate(0%, -50%);
-}
-
 .horizontal-words__h2 {
     font-size: 8vw;
     line-height: 1;
