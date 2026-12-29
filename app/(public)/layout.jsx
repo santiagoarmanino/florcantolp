@@ -1,4 +1,4 @@
-import './globals.css';
+import '../globals.css';
 
 export const metadata = {
     title: 'Flor Rodríguez | Estudio de Canto & Música en La Plata',

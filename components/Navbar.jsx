@@ -80,12 +80,12 @@ export default function Navbar() {
             }
         };
 
-        // ─── Navbar Left (Work) Hover ───
-        const navLeft = document.querySelector('.nav-left');
+        // ─── Navbar Left (Estudio) Hover — scoped strictly to the trigger, not "las flores" ───
+        const navLeftTrigger = document.querySelector('.nav-left .nav-hover-trigger');
         const workBox = document.querySelector('.nav-work-box');
         const workBlob = document.querySelector('.nav-bar__work-blob-svg');
 
-        if (navLeft && workBox && workBlob) {
+        if (navLeftTrigger && workBox && workBlob) {
             const workInner = workBox.querySelector('.nav-popout-inner');
             const workItems = workInner ? Array.from(workInner.children) : [];
 
@@ -148,20 +148,20 @@ export default function Navbar() {
                 });
             };
 
-            navLeft.addEventListener('mouseenter', onEnterLeft);
-            navLeft.addEventListener('mouseleave', onLeaveLeft);
+            navLeftTrigger.addEventListener('mouseenter', onEnterLeft);
+            navLeftTrigger.addEventListener('mouseleave', onLeaveLeft);
             cleanups.push(() => {
-                navLeft.removeEventListener('mouseenter', onEnterLeft);
-                navLeft.removeEventListener('mouseleave', onLeaveLeft);
+                navLeftTrigger.removeEventListener('mouseenter', onEnterLeft);
+                navLeftTrigger.removeEventListener('mouseleave', onLeaveLeft);
             });
         }
 
-        // ─── Navbar Right (WhatsApp) Hover ───
-        const navRight = document.querySelector('.nav-right');
+        // ─── Navbar Right (WhatsApp) Hover — scoped strictly to the WhatsApp trigger, not "ingresar" ───
+        const waTrigger = document.querySelector('.nav-right .nav-hover-trigger');
         const waBox = document.querySelector('.nav-wa-box');
         const waSvgPath = document.querySelector('.nav-bar__whatsapp-svg path');
 
-        if (navRight && waBox) {
+        if (waTrigger && waBox) {
             const waInner = waBox.querySelector('.nav-popout-inner');
             const waItems = waInner ? Array.from(waInner.children) : [];
             const waIcon = document.querySelector('.nav-bar__whatsapp-svg');
@@ -219,11 +219,11 @@ export default function Navbar() {
                 });
             };
 
-            navRight.addEventListener('mouseenter', onEnterRight);
-            navRight.addEventListener('mouseleave', onLeaveRight);
+            waTrigger.addEventListener('mouseenter', onEnterRight);
+            waTrigger.addEventListener('mouseleave', onLeaveRight);
             cleanups.push(() => {
-                navRight.removeEventListener('mouseenter', onEnterRight);
-                navRight.removeEventListener('mouseleave', onLeaveRight);
+                waTrigger.removeEventListener('mouseenter', onEnterRight);
+                waTrigger.removeEventListener('mouseleave', onLeaveRight);
             });
         }
 
@@ -361,14 +361,14 @@ export default function Navbar() {
                 </div>
 
                 <div className="nav-right" style={{ display: 'flex', alignItems: 'center', cursor: "url('/assets/Cursor SVG/cursor-pointer.svg') 12 12, pointer" }}>
-                    {/* Future Management Login Link */}
-                    <button
-                        type="button"
-                        onClick={() => alert("✦ Próximamente: Panel de Gestión para Alumnos y Docentes. Aquí podrás consultar tus clases, horarios y reservas.")}
+                    {/* Studio Management Portal Link */}
+                    <a
+                        href="/login"
                         className="nav-login-btn"
+                        style={{ textDecoration: 'none' }}
                     >
                         ingresar ✦
-                    </button>
+                    </a>
 
                     <div className="nav-hover-trigger">
                         <div className="logo-whatsapp">

@@ -156,7 +156,7 @@
 }
 
 /* Force text dark when hovering, since popout bg is light */
-.nav-left:hover .logo-work-text {
+.nav-left .nav-hover-trigger:hover .logo-work-text {
     color: var(--color-dark) !important;
 }
 
